@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Machine Learning Roadmap & Interactive Sandbox</title>
+    <meta name="description" content="Master Machine Learning with our highly interactive learning roadmap, progress trackers, hands-on Gradient Descent sandbox, and diagnostic quiz assessment.">
+    <!-- CSS Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome CDN for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Ambient Glowing Background Blobs -->
+    <div class="glow-blob glow-blob-1"></div>
+    <div class="glow-blob glow-blob-2"></div>
+
+    <!-- Sticky Navigation Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo" id="logo-home">
+                <i class="fa-solid fa-brain"></i>
+                <span>ML.Navigator</span>
+            </a>
+            <nav>
+                <a href="#home" class="nav-link active" data-target="home-section">Home</a>
+                <a href="#roadmap" class="nav-link" data-target="roadmap-section">Roadmap</a>
+                <a href="#sandbox" class="nav-link" data-target="sandbox-section">ML Sandbox</a>
+                <a href="#quiz" class="nav-link" data-target="quiz-section">Assessment</a>
+                <a href="#resources" class="nav-link" data-target="resources-section">Resources</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main>
+
+        <!-- ================= HOME / HERO SECTION ================= -->
+        <section id="home-section" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="badge">
+                        <i class="fa-solid fa-bolt"></i> Dynamic 2026 Curriculum
+                    </div>
+                    <h1 class="hero-title">
+                        Master <span>Machine Learning</span><br>From Scratch.
+                    </h1>
+                    <p class="hero-desc">
+                        An interactive guide equipped with visual sandboxes, comprehensive checklists, step-by-step math explanations, and assessment tools designed to turn you into an ML engineer.
+                    </p>
+                    <div class="cta-group">
+                        <button class="btn btn-primary" id="btn-start-learning">
+                            Explore Roadmap <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button class="btn btn-secondary" id="btn-go-sandbox">
+                            Try ML Sandbox <i class="fa-solid fa-flask"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <!-- Glassmorphic Tech Card Widget -->
+                    <div class="glass-panel tech-card">
+                        <div class="tech-inner">
+                            <div class="tech-header">
+                                <div class="tech-dots">
+                                    <div class="tech-dot"></div>
+                                    <div class="tech-dot"></div>
+                                    <div class="tech-dot"></div>
+                                </div>
+                                <span style="font-size: 0.8rem; color: var(--text-dark); font-family: var(--font-mono);">status_check.py</span>
+                            </div>
+                            
+                            <div class="dashboard-widget">
+                                <div class="widget-title">Overall Roadmap Progress</div>
+                                <div class="widget-value" id="overall-progress-num">0<span>%</span></div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" id="overall-progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                                    <span style="color: var(--text-muted);"><i class="fa-regular fa-square-check" style="margin-right: 6px; color: var(--primary);"></i> Completed Topics</span>
+                                    <span id="completed-topics-count" style="font-weight: 700; color: var(--text-main);">0 / 25</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                                    <span style="color: var(--text-muted);"><i class="fa-solid fa-award" style="margin-right: 6px; color: var(--secondary);"></i> Quiz Score</span>
+                                    <span id="header-quiz-score" style="font-weight: 700; color: var(--text-main);">N/A</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ROADMAP SECTION ================= -->
+        <section id="roadmap-section" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Visual learning <span>Roadmap</span></h2>
+                <p class="section-desc">Click on any phase to see the curriculum details, complete checkable items, explore sample code, and access curated study materials.</p>
+            </div>
+
+            <div class="roadmap-container">
+                <!-- Vertical Line -->
+                <div class="roadmap-line"></div>
+                
+                <!-- Dynamic Roadmap Nodes will be rendered here by JS -->
+                <div id="roadmap-nodes-container"></div>
+            </div>
+        </section>
+
+        <!-- ================= ML SANDBOX SECTION ================= -->
+        <section id="sandbox-section" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Linear Regression <span>Sandbox</span></h2>
+                <p class="section-desc">Get hands-on experience! Place 2D data points on the canvas and trigger **Gradient Descent** to witness the model converge onto the optimal line in real-time.</p>
+            </div>
+
+            <div class="sandbox-grid">
+                <!-- Left Column: Interactive Canvas -->
+                <div class="canvas-container">
+                    <div class="canvas-header">
+                        <div class="canvas-title">
+                            <i class="fa-solid fa-chart-line"></i> Interactive Regression Canvas
+                        </div>
+                        <div class="canvas-stats">
+                            <span>Loss: <strong id="val-loss">0.0000</strong></span>
+                            <span>Slope (m): <strong id="val-slope">0.00</strong></span>
+                            <span>Intercept (c): <strong id="val-intercept">0.00</strong></span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper" id="canvas-wrapper">
+                        <canvas id="regression-canvas"></canvas>
+                        <div class="canvas-tooltip">Click inside to add coordinates</div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Controls -->
+                <div class="glass-panel sandbox-controls">
+                    <h3 style="font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px;">Gradient Descent Controls</h3>
+                    
+                    <!-- Learning Rate Slider -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>Learning Rate (&alpha;)</span>
+                            <span class="control-val" id="lbl-lr">0.05</span>
+                        </div>
+                        <input type="range" id="slider-lr" min="0.001" max="0.3" step="0.001" value="0.05">
+                    </div>
+
+                    <!-- Epochs Slider -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>Training Epochs</span>
+                            <span class="control-val" id="lbl-epochs">100</span>
+                        </div>
+                        <input type="range" id="slider-epochs" min="10" max="500" step="10" value="100">
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn btn-primary sandbox-btn" id="btn-train">
+                            <i class="fa-solid fa-play"></i> Train Gradient Descent
+                        </button>
+                        <button class="btn btn-secondary sandbox-btn" id="btn-random-points">
+                            <i class="fa-solid fa-dice"></i> Generate Random Points
+                        </button>
+                        <button class="btn btn-secondary sandbox-btn" id="btn-clear-canvas" style="color: var(--accent); border-color: rgba(244, 63, 94, 0.2);">
+                            <i class="fa-solid fa-trash-can"></i> Clear Sandbox
+                        </button>
+                    </div>
+
+                    <!-- Informational Box -->
+                    <div class="gd-info-card">
+                        <h4>How it works:</h4>
+                        <p style="font-size: 0.82rem; line-height: 1.5; margin-bottom: 0.5rem;">
+                            1. **Add points** by clicking on the grid.
+                            2. Set a **learning rate** (how large a step to take) and **epochs** (training iterations).
+                            3. Click **Train** to run Gradient Descent. The model calculates the derivative of the Mean Squared Error (MSE) loss function:
+                        </p>
+                        <code style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--secondary); background: #000; padding: 4px 6px; border-radius: 4px; display: block; text-align: center; margin-top: 0.5rem;">
+                            MSE = &frac12;N &sum; (y_actual - (m * x + c))&sup2;
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= QUIZ / ASSESSMENT SECTION ================= -->
+        <section id="quiz-section" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Diagnostic <span>Assessment</span></h2>
+                <p class="section-desc">Not sure where to begin? Take our quick diagnostic quiz. We will evaluate your base knowledge and tailor a recommended roadmap node to kick off your studies.</p>
+            </div>
+
+            <div class="glass-panel quiz-container" id="quiz-wrapper">
+                <!-- Quiz Progress Bar -->
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-fill" id="quiz-progress"></div>
+                </div>
+                
+                <!-- Dynamic Quiz Content -->
+                <div id="quiz-content">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= RESOURCES HUB SECTION ================= -->
+        <section id="resources-section" class="page-section">
+            <div class="section-header">
+                <h2 class="section-title">Curated study <span>Resources</span></h2>
+                <p class="section-desc">Exhaustive learning catalog handpicked from top platforms, university libraries, and free open-source communities.</p>
+            </div>
+
+            <!-- Dynamic grid of cards -->
+            <div class="resources-grid" id="resources-catalog-container">
+                <!-- Rendered dynamically by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= DETAIL DRAWER (SLIDE OVER) ================= -->
+    <div class="drawer-overlay" id="detail-drawer">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <div class="drawer-title-group">
+                    <div class="phase-lbl" id="drawer-phase-num">Phase 1</div>
+                    <h2 class="drawer-title" id="drawer-phase-title">Prerequisites & Math Foundations</h2>
+                </div>
+                <button class="drawer-close" id="btn-close-drawer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="drawer-body">
+                <!-- Topics Checklist -->
+                <div class="topics-checklist">
+                    <h3 class="checklist-title">Syllabus & Milestones</h3>
+                    <div id="drawer-checklist-container">
+                        <!-- Checkboxes filled by JS -->
+                    </div>
+                </div>
+                
+                <!-- Python Sandbox / Practical Snippet -->
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <h3 class="checklist-title">Practical Application</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);" id="drawer-practical-desc"></p>
+                    <div class="code-block-container">
+                        <span class="code-lbl">python</span>
+                        <pre><code id="drawer-code-snippet"></code></pre>
+                    </div>
+                </div>
+
+                <!-- Handpicked resources for this Phase -->
+                <div class="resources-box">
+                    <h3 class="checklist-title">Recommended Study Links</h3>
+                    <div id="drawer-resources-container">
+                        <!-- Resource links filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="footer-container">
+            <a href="#" class="footer-logo">
+                <i class="fa-solid fa-brain"></i>
+                <span>ML.Navigator</span>
+            </a>
+            <div class="footer-links">
+                <a href="#home" class="footer-link">Home</a>
+                <a href="#roadmap" class="footer-link">Roadmap</a>
+                <a href="#sandbox" class="footer-link">Sandbox</a>
+                <a href="#quiz" class="footer-link">Quiz</a>
+                <a href="#resources" class="footer-link">Resources</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 ML Navigator. Open-Source Curriculum designed for autodidacts.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
